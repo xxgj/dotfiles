@@ -1,7 +1,6 @@
 [user]
 	email = xxgj@outlook.com
 	name = xxgj
-	signingkey = F85B0A33F9C99749F5431625B55070049A51312D
 [core]
 	editor = nvim
 	autocrlf = input
@@ -9,8 +8,10 @@
 	tool = nvimdiff
 [merge]
 	tool = nvimdiff
+	autoStash = true
 [push]
 	default = simple
+	autoSetupRemote = true
 [pull]
 	rebase = true
 [rebase]
@@ -18,29 +19,52 @@
 	autoStash = true
 [alias]
 	a = add
-	b = branch
+	ac = commit -am '.'
+	b = branch -a
 	bl = blame --color-lines
 	c = commit -v
+	ca = commit -v --amend
 	ck = checkout
 	ckb = checkout -b
+	cks = checkout stash@{0} -- .
 	cl = clone --recursive
+	cp = cherry-pick
 	d = diff
+	ds = diff --staged
 	dt = difftool
+	f = fetch --all --prune
 	g = log --all --graph --decorate --oneline
 	l = log
+	ls = log --stat
+	lp = log -p
 	pl = pull
 	ps = push
 	r = restore
+	rf = reflog
+	rs = reset
+	rsl = reset HEAD^
+	rsr = reset 'HEAD@{1}'
+	rsh = reset origin/HEAD
 	s = status
 	sh = show
 	st = stash
 	stp = stash pop
+	stps = stash push --
+	dag = log --graph --format='format:%C(yellow)%h%C(reset) %C(blue)%an <%ae>%C(reset) %C(magenta)%cr%C(reset)%C(auto)%d%C(reset)%n%s' --date-order
 [gpg]
 	program = gpg
 [init]
 	defaultBranch = main
+[rerere]
+	enabled = true
 [filter "lfs"]
 	required = true
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
+[credential "https://github.com"]
+	helper =
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/usr/bin/gh auth git-credential

@@ -11,7 +11,7 @@ debian:
 arch:
 	sudo pacman -S \
 	# utility
-	base-devel stow unzip task kdeconnect ripgrep fd \
+	base-devel stow unzip task kdeconnect ripgrep fd fzf jq cotp \
 	# secure shell
 	openssh \
 	# encryption
@@ -23,7 +23,7 @@ arch:
 	# launcher
 	dmenu \
 	# X server
-	xorg xorg-xinit xclip dunst \
+	xorg xorg-xinit xclip dunst autorandr \
 	# fonts
 	noto-fonts noto-fonts-cjk ttf-ibmplex-mono-nerd \
 	# browser
@@ -31,13 +31,13 @@ arch:
 	# input method
 	ibus-rime rime-double-pinyin rime-emoji \
 	# driver
-	pulseaudio iwd dhcpcd \
+	pipewire-pulse iwd dhcpcd pavucontrol \
 	# editor
 	neovim \
 	# programming
-	python clang jdk-openjdk maven nodejs npm \
+	python clang jdk-openjdk maven nodejs npm mise uv \
 	# terminal
-	alacritty tmux \
+	ghostty tmux \
 	# password manager
 	pass \
 	# proxy
@@ -45,20 +45,34 @@ arch:
 	# library
 	python-sortedcontainers \
 	# language server protocol
-	pyright lua-language-server autopep8 prettier
+	lua-language-server autopep8 prettier ruff
+
+	# proxy
+	brew install sing-box basedpyright
 
 cli:
-	stow -t ~ -v -S git/ ssh/ pip/ npm/ task/ nvim/ tmux/ zsh/ maven/
+	stow -t ~ -v -S git/ ssh/ pip/ npm/ task/ nvim/ tmux/ zsh/ maven/ fish/ uv/
 
 gui:
-	stow -t ~ -v -S i3/ x/ alacritty/ ibus/ tridactyl/ code/
+	stow -t ~ -v -S i3/ x/ alacritty/ ibus/ tridactyl/ code/ ranger/ kitty/
 	sudo stow -t /etc/X11/xorg.conf.d/ -v -S x11/
-
-monitor:
-	xrandr --output eDP-1 --off --output DP-1 --auto
 
 code:
 	code --install-extension DavidAnson.vscode-markdownlint
 	code --install-extension Lencerf.beancount
 	code --install-extension ms-pyright.pyright
 	code --install-extension vscodevim.vim
+
+monitor:
+	autorandr # see current
+	# autorandr --save xiaomi # save and it could auto change monitor:)
+
+wptcl:
+	wpctl set-volume @DEFAULT_SINK@ 0.15
+
+cron:
+	# DISPLAY=":0"
+	# XAUTHORITY="/home/xxgj/.Xauthority"
+	# XDG_RUNTIME_DIR="/run/user/1000"
+	# DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+	# * * * * * num=`/usr/bin/task +OVERDUE count`; if [ $num -gt "0" ]; then /usr/bin/notify-send "${num} tasks to be done"; fi

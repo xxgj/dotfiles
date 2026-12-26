@@ -1,0 +1,3 @@
+- No narrative comments. Comment only the non-obvious "why" (business logic, design decisions); prefer clearer names and structure.
+- Make the smallest change that fully meets the requirement. Prefer simplifying or deleting code over adding abstractions.
+- Always ask before running `git push`

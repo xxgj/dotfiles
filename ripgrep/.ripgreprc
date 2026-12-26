@@ -1,0 +1,6 @@
+# Glob patterns to include/exclude files or folders
+--glob=!**/build/
+--glob=!**/env/
+--glob=!**/logs/
+--glob=!**/release-info/
+--glob=!package-lock.json

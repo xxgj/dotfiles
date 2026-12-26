@@ -2222,39 +2222,24 @@ return {
             "",
         })
     }),
-    s("DEBUG", {
+    s("DBG", {
         t({
-            "template <typename A, typename B>",
-            "std::ostream &operator<<(std::ostream &os, const std::pair<A, B> &p) {",
-            "  return os << '(' << p.first << \", \" << p.second << ')';",
+            "template <class T, size_t size = tuple_size<T>::value> string to_debug(T, string s = \"\") requires(not ranges::range<T>);",
+            "string to_debug(auto x) requires requires(ostream& os) { os << x; } { return static_cast<ostringstream>(ostringstream() << x).str(); }",
+            "string to_debug(ranges::range auto x, string s = \"\") requires(not is_same_v<decltype(x), string>) {",
+            "for (auto xi : x) { s += \", \" + to_debug(xi); }",
+            "return \"[\" + s.substr(s.empty() ? 0 : 2) + \"]\";",
             "}",
-            "",
-            "template <typename T_container,",
-            "          typename T = typename std::enable_if<",
-            "              !std::is_same<T_container, std::string>::value,",
-            "              typename T_container::value_type>::type>",
-            "std::ostream &operator<<(std::ostream &os, const T_container &v) {",
-            "  os << '{';",
-            "  std::string sep;",
-            "  for (const T &x : v)",
-            "    os << sep << x, sep = \", \";",
-            "  return os << '}';",
-            "}",
-            "",
-            "void dbg_out() { std::cerr << std::endl; }",
-            "template <typename Head, typename... Tail> void dbg_out(Head H, Tail... T) {",
-            "  std::cerr << ' ' << H;",
-            "  dbg_out(T...);",
+            "template <class T, size_t size> string to_debug(T x, string s) requires(not ranges::range<T>) {",
+            "[&]<size_t... I>(index_sequence<I...>) { ((s += \", \" + to_debug(get<I>(x))), ...); }(make_index_sequence<size>());",
+            "return \"(\" + s.substr(s.empty() ? 0 : 2) + \")\";",
             "}",
             "",
             "#ifdef XXGJ_DEBUG",
-            "#define dbg(...)                                                               \\",
-            "  std::cerr << \"LINE(\" << __LINE__ << \") -> [\" << #__VA_ARGS__ << \"]: \",       \\",
-            "      dbg_out(__VA_ARGS__)",
+            "#define dbg(...) cerr << __FILE__ \":\" << __LINE__ << \": (\" #__VA_ARGS__ \") = \" << to_debug(tuple(__VA_ARGS__)) << \"\\n\"",
             "#else",
             "#define dbg(...)",
             "#endif",
-            "",
             "",
         })
     }),
@@ -2297,36 +2282,9 @@ return {
             "",
         })
     }),
-    s("TEMPLATE", {
-        t({
-            "#include <bits/stdc++.h>",
-            "using namespace std;",
-            "",
-            "int main() {",
-            "  cin.tie(nullptr)->sync_with_stdio(false);",
-            "",
-            "  int tests = 1;",
-            "  cin >> tests;",
-            "",
-            "  function<void()> run_case = []() {",
-        }),
-        i(1),
-        t({
-            "};",
-            "",
-            "  for (int tc = 1; tc <= tests; tc++) {",
-            "    run_case();",
-            "    cout << flush;",
-            "  }",
-            "",
-            "  return 0;",
-            "}",
-
-        })
-    }),
     s("DIRECTIONS", {
         t({
             "array<pair<int, int>, 4> dirs{{{0, 1}, {0, -1}, {-1, 0}, {1, 0}}};",
         }),
-    })
+    }),
 }

@@ -1,0 +1,18 @@
+# encoding: utf-8
+
+patch:
+  # use `ibus-setup` to set the font size
+  # use `ibus restart` to reload the config
+
+  # emoji suggestion
+  switches/@next:
+    name: emoji_suggestion
+    reset: 1
+    states: ["🈚️️\uFE0E", "🈶️️\uFE0F"]
+
+  "engine/filters/@before 0": simplifier@emoji_suggestion
+
+  emoji_suggestion:
+    opencc_config: emoji.json
+    option_name: emoji_suggestion
+    tips: all

@@ -1,16 +1,17 @@
 #!/bin/sh
-userresources=$HOME/.Xresources
-usermodmap=$HOME/.Xmodmap
+
+userresources="$HOME/.Xresources"
+usermodmap="$HOME/.Xmodmap"
 sysresources=/etc/X11/xinit/.Xresources
 sysmodmap=/etc/X11/xinit/.Xmodmap
 
 # merge in defaults and keymaps
-if [ -f $sysresources ]; then
-    xrdb -merge $sysresources
+if [ -f "$sysresources" ]; then
+    xrdb -merge "$sysresources"
 fi
 
-if [ -f $sysmodmap ]; then
-    xmodmap $sysmodmap
+if [ -f "$sysmodmap" ]; then
+    xmodmap "$sysmodmap"
 fi
 
 if [ -f "$userresources" ]; then
@@ -22,24 +23,27 @@ if [ -f "$usermodmap" ]; then
 fi
 
 # start some nice programs
-if [ -d /etc/X11/xinit/xinitrc.d ] ; then
- for f in /etc/X11/xinit/xinitrc.d/?*.sh ; do
-  [ -x "$f" ] && . "$f"
- done
- unset f
+if [ -d /etc/X11/xinit/xinitrc.d ]; then
+    for f in /etc/X11/xinit/xinitrc.d/?*.sh; do
+        [ -x "$f" ] && . "$f"
+    done
+    unset f
 fi
 
 # external monitor
-if xrandr | grep "^DP-1 connected"; then
+if xrandr --query | grep -q '^DP-1 connected'; then
     xrandr --output eDP-1 --off --output DP-1 --auto &
-    echo "Xft.dpi: 144" | xrdb -merge
+    # echo "Xft.dpi: 144" | xrdb -merge &
 fi
 
 # ibus
 export GTK_IM_MODULE=ibus
 export QT_IM_MODULE=ibus
 export XMODIFIERS=@im=ibus
-ibus-daemon -drx
+# export GLFW_IM_MODULE=ibus # kitty
+if command -v ibus-daemon >/dev/null 2>&1; then
+    ibus-daemon -drx
+fi
 
 # i3
 exec i3

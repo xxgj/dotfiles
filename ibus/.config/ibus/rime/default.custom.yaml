@@ -1,11 +1,12 @@
 # encoding: utf-8
 
 patch:
-  # page size
+  # use `ibus-setup` to set the font size
+  # use `ibus restart` to reload the config
+  # F4 switch schema
+
   menu:
-    page_size: 8
+    page_size: 10
 
-  # leave only double pinyin(mspy)
   schema_list:
-    - schema: double_pinyin_mspy
-
+    - schema: double_pinyin

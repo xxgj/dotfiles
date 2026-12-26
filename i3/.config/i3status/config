@@ -11,7 +11,8 @@ general {
         interval = 5
 }
 
-#order += "ipv6"
+order += "path_exists VPN"
+# order += "ipv6"
 order += "wireless _first_"
 # order += "ethernet _first_"
 order += "battery all"
@@ -22,7 +23,8 @@ order += "volume master"
 order += "tztime local"
 
 wireless _first_ {
-        format_up = "W: (%quality at %essid) %ip"
+        # format_up = "W: %quality @ %essid %ip"
+        format_up = "W: %quality @ %essid"
         format_down = "W: down"
 }
 
@@ -44,7 +46,7 @@ load {
 }
 
 memory {
-        format = "M: %used | %available"
+        format = "M: %used / %available"
         threshold_degraded = "1G"
         format_degraded = "MEMORY < %available"
 }
@@ -59,4 +61,10 @@ volume master {
         device = "default"
         mixer = "Master"
         mixer_idx = 0
+}
+
+path_exists VPN {
+        path = "/sys/class/net/tun0"
+        format = "✈️ PROXY"
+        format_down = "🏠️ DIRECT"
 }
