@@ -8,8 +8,7 @@ function o --description "tmux"
     if test -n "$worktree"
         set base "$base($worktree)"
     end
-    # tmux neww "nvim -c 'terminal' -c 'tabnew | terminal claude' -c 'tabprevious'"
-    tmux neww "nvim -c 'terminal'"
+    tmux neww "nvim -c 'terminal' $(string escape -- $project_nvim_args | string join ' ')"
     tmux rename-window "$base"
     popd
 end

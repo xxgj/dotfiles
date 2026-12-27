@@ -3,3 +3,13 @@
 /ibus/.config/ibus/rime/user.yaml
 /ibus/.config/ibus/rime/build/
 /ibus/.config/ibus/rime/luna_pinyin.userdb/
+
+# fish
+/fish/.config/fish/fish_variables
+/fish/.config/fish/fish_history
+
+# work overlay, never commit here
+work.*
+.tmux.work.conf
+/tridactyl/.config/tridactyl/work
+/nvim/.config/nvim/after/

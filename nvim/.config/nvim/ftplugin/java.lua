@@ -1,3 +1,8 @@
+-- An after/ftplugin/java.lua replaces this setup.
+if #vim.api.nvim_get_runtime_file("after/ftplugin/java.lua", false) > 0 then
+    return
+end
+
 -- Java support is provided by nvim-jdtls (started per project).
 local jdtls = vim.fn.exepath("jdtls")
 if jdtls == "" then

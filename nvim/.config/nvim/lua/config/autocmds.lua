@@ -9,6 +9,9 @@ vim.api.nvim_create_autocmd("BufNewFile", {
             return
         end
         local script = vim.fs.joinpath(vim.fs.dirname(file), "generate-template.py")
+        if vim.fn.executable(script) == 0 then
+            return
+        end
         local lines = vim.fn.systemlist({ script, file })
         if vim.v.shell_error == 0 and #lines > 0 then
             vim.api.nvim_buf_set_lines(0, 0, -1, false, lines)
@@ -16,6 +19,12 @@ vim.api.nvim_create_autocmd("BufNewFile", {
     end,
 })
 
+vim.api.nvim_create_autocmd("TextYankPost", {
+    group = vim.api.nvim_create_augroup("YankHighlight", { clear = true }),
+    callback = function()
+        vim.hl.on_yank()
+    end,
+})
 
 local function copy(text)
     vim.fn.setreg("*", text)

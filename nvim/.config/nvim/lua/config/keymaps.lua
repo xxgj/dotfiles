@@ -48,3 +48,15 @@ for lhs, n in pairs({ ["<A-a>"] = 1, ["<A-s>"] = 2, ["<A-d>"] = 3 }) do
         end
     end)
 end
+
+-- <A-r>: view Claude Code's last response in a tab. From its terminal, run /copy first to refresh the file.
+local claude_response = "/tmp/claude-" .. vim.uv.getuid() .. "/response.md"
+map({ "n", "t" }, "<A-r>", function()
+    if vim.bo.buftype == "terminal" then
+        local job = vim.bo.channel
+        vim.fn.chansend(job, "/copy")
+        vim.fn.chansend(job, "\r")
+    end
+    vim.cmd("tablast | tab drop " .. claude_response)
+    vim.cmd("checktime")
+end, { desc = "Open Claude [R]esponse" })

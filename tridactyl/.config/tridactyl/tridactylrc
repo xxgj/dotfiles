@@ -173,10 +173,13 @@ autocmd DocStart ^http(s?)://www.reddit.com js tri.excmds.urlmodify("-t", "www",
 set noiframeon https://codeforces.com/
 " bind w composite tabopen https://baidu.com; pin
 " bind c composite get_current_url | shellescape | exclaim open -a "Applications/Google Chrome.app"
+bind e editor
 bind gm tabmove
 bind gd tabduplicate
 bind gw tabdetach
 bind gp pin
+bind --mode=browser <C-s> tab #
+bind --mode=browser <A-q> escapehatch
 set tabsort mru
 set searchurls.b https://cn.bing.com/search?q=%s
 " goa/gna/gwa
@@ -184,3 +187,5 @@ set searchurls.b https://cn.bing.com/search?q=%s
 set modeindicator false
 
 command g tabgrab
+
+source_quiet ~/.config/tridactyl/work
