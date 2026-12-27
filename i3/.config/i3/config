@@ -188,5 +188,5 @@ bindsym $mod+period exec --no-startup-id dunstctl close
 bindsym $mod+comma exec --no-startup-id dunstctl history-pop
 
 # Operate proxy
-bindsym $mod+Shift+o exec --no-startup-id "mise exec -- sing-box run --config /home/xxgj/projects/proxy/config.json > /tmp/sing-box_log 2>&1"
-bindsym $mod+Shift+f exec --no-startup-id "pkill -x sing-box"
+bindsym $mod+Shift+o exec --no-startup-id "mise exec -- sing-box run --config /home/xxgj/projects/proxy/config.json > /tmp/sing-box_log 2>&1 & sleep 0.5 && pkill -USR1 -x i3status"
+bindsym $mod+Shift+f exec --no-startup-id "pkill -x sing-box; sleep 0.5 && pkill -USR1 -x i3status"
