@@ -2,6 +2,8 @@
 # | Node.js |
 # +---------+
 **/node_modules
+.eslintcache
+*.tsbuildinfo
 
 # +-----------------+
 # | Compiled source |
@@ -15,6 +17,10 @@
 *.so
 *.out
 packer_compiled.lua
+build
+/bin/
+generated-src/
+annotation-generated-src/
 
 # +----------+
 # | Packages |
@@ -35,6 +41,8 @@ packer_compiled.lua
 # +--------------------+
 *.log
 *.sqlite
+metastore_db
+dynamodb-local-metadata.json
 
 # +--------------------+
 # | OS generated files |
@@ -57,6 +65,16 @@ __pycache__/
 *.iws
 /out/
 .idea_modules/
+.vscode
+.metals
+.bemol
+.metadata
+.project
+.settings
+.classpath
+.factorypath
+.smithy-project.json
+pyrightconfig.json
 
 # +------+
 # | Venv |
@@ -67,7 +85,43 @@ __pycache__/
 # | SSH |
 # +-----+
 **/id_rsa*
+**/id_ecdsa*
 **/known_hosts
+
+# +------+
+# | Rust |
+# +------+
+rust-toolchain.toml
+
+# +---------+
+# | AWS SAM |
+# +---------+
+.aws-sam/
+sam/
+
+# +-----+
+# | LLM |
+# +-----+
+**/.claude/settings.local.json
+.amazonq/
+.specify/
+.agents/
+specs/
+superpowers/
+AGENTS.md
+.cli_bash_history
+.playwright-cli/
+.playwright/
+test-results/
+
+# +------+
+# | Misc |
+# +------+
+.env
+.attach_pid*
+.crux_template.md
+wiki_html/
+*.jpg
 
 # +-----+
 # | TeX |
