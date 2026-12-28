@@ -6,6 +6,9 @@ set --export GPG_TTY (tty)
 # mise (tool versions, auto venv activation)
 mise activate fish | source
 
+# edit command line in $EDITOR
+bind ctrl-g edit_command_buffer
+
 # fzf
 fzf --fish | source
 set -gx FZF_CTRL_R_OPTS '--wrap --wrap-sign "\t↳ "'
