@@ -40,6 +40,3 @@ if test "$TERM_PROGRAM" = "tmux" -a -z "$NVIM"
         exec nvim -c terminal $project_nvim_args
     end
 end
-
-# kimi-code
-fish_add_path -g "/home/xxgj/.kimi-code/bin"

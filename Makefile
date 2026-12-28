@@ -51,7 +51,7 @@ arch:
 	brew install sing-box basedpyright
 
 cli:
-	stow -t ~ -v -S git/ ssh/ pip/ npm/ task/ nvim/ tmux/ zsh/ maven/ fish/ uv/
+	stow -t ~ -v -S git/ pip/ npm/ nvim/ tmux/ maven/ fish/ uv/
 
 gui:
 	stow -t ~ -v -S i3/ x/ alacritty/ ibus/ tridactyl/ code/ ranger/ kitty/

@@ -28,8 +28,6 @@ vim.pack.add({
     -- Completion
     gh("hrsh7th/nvim-cmp"),
     gh("hrsh7th/cmp-nvim-lsp"),
-    gh("L3MON4D3/LuaSnip"),
-    gh("saadparwaiz1/cmp_luasnip"),
 
     -- Navigation
     { src = gh("nvim-telescope/telescope.nvim"), version = "0.1.x" },
