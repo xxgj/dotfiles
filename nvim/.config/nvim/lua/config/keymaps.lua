@@ -13,8 +13,8 @@ map("n", "<leader>yr", function() vim.fn.setreg("+", vim.fn.expand("%:.")) end, 
 map("n", "<leader>yp", function() vim.fn.setreg("+", vim.fn.expand("%:p")) end, { desc = "Copy absolute path" })
 map("n", "<leader>yn", function() vim.fn.setreg("+", vim.fn.expand("%:t:r")) end, { desc = "Copy file name" })
 
-map("n", "<leader>t", [[<Cmd>VimwikiToggleListItem<CR>]], { silent = true, desc = "Replace | with newlines" })
-map("n", "<leader>r", "<Cmd>wa | restart<CR>", { silent = true, desc = "Save all and restart" })
+map("n", "<leader>t", [[<Cmd>VimwikiToggleListItem<CR>]], { silent = true, desc = "Toggle vimwiki list item" })
+map("n", "<leader>sr", "<Cmd>wa | restart<CR>", { silent = true, desc = "Save all and restart" })
 map("n", "<leader>q", "<Cmd>wa | xa!<CR>", { silent = true, desc = "Save all and quit" })
 map("n", "<C-s>", "<C-6>", silent)
 

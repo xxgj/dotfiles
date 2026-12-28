@@ -1,9 +1,9 @@
 .PHONY: *
 
 # utility
-ARCH_PKGS += base-devel stow cotp openssh gnupg
+ARCH_PKGS += base-devel stow cotp openssh gnupg pacman-contrib
 # GUI
-ARCH_PKGS += i3 dmenu xorg xorg-xinit xclip dunst autorandr
+ARCH_PKGS += i3 dmenu xorg xorg-xinit xclip dunst autorandr slock
 # fonts
 ARCH_PKGS += adobe-source-han-sans-cn-fonts ttf-ibmplex-mono-nerd
 # browser
@@ -13,7 +13,7 @@ ARCH_PKGS += ibus-rime rime-double-pinyin rime-emoji
 # driver
 ARCH_PKGS += pipewire-pulse iwd dhcpcd pavucontrol
 # programming
-ARCH_PKGS += clang jdk-openjdk maven mise
+ARCH_PKGS += clang jdk-openjdk maven mise git-lfs rust-analyzer
 # terminal
 ARCH_PKGS += ghostty kitty fish
 # password manager
