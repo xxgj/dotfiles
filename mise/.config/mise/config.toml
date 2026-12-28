@@ -2,4 +2,21 @@
 python.uv_venv_auto = true
 
 [tools]
+"aqua:fish-shell/fish-shell" = "latest"
+"aqua:neovim/neovim" = "latest"
+"npm:prettier" = "latest"
+"npm:pyright" = "latest"
+"npm:typescript" = "latest"
+"pipx:ranger-fm" = "latest"
+fd = "latest"
+fzf = "latest"
+gh = "latest"
+jq = "latest"
+lua-language-server = "latest"
+node = "latest"
+python = "latest"
+rg = "latest"
+ruff = "latest"
 sing-box = "latest"
+tmux = "latest"
+uv = "latest"

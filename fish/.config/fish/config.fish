@@ -15,7 +15,7 @@ set -gx FZF_CTRL_R_OPTS '--wrap --wrap-sign "\t↳ "'
 
 # kitty & tmux
 if test "$TERM" = "xterm-kitty"; and command -q pacman
-    exec /usr/bin/tmux new -A -sARCH
+    exec tmux new -A -sARCH
 end
 
 # tmux & nvim (need to be executed at the end of the file)

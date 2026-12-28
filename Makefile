@@ -1,44 +1,35 @@
 .PHONY: *
 
+# utility
+ARCH_PKGS += base-devel stow cotp openssh gnupg
+# GUI
+ARCH_PKGS += i3 dmenu xorg xorg-xinit xclip dunst autorandr
+# fonts
+ARCH_PKGS += adobe-source-han-sans-cn-fonts ttf-ibmplex-mono-nerd
+# browser
+ARCH_PKGS += firefox firefox-tridactyl
+# input method
+ARCH_PKGS += ibus-rime rime-double-pinyin rime-emoji
+# driver
+ARCH_PKGS += pipewire-pulse iwd dhcpcd pavucontrol
+# programming
+ARCH_PKGS += clang jdk-openjdk maven mise
+# terminal
+ARCH_PKGS += ghostty kitty
+# password manager
+ARCH_PKGS += pass
+
 arch:
-	sudo pacman -S \
-	# utility
-	base-devel stow unzip task kdeconnect ripgrep fd fzf jq cotp \
-	# secure shell
-	openssh \
-	# encryption
-	gnupg \
-	# windows manager
-	i3 \
-	# launcher
-	dmenu \
-	# X server
-	xorg xorg-xinit xclip dunst autorandr \
-	# fonts
-	adobe-source-han-sans-cn-fonts ttf-ibmplex-mono-nerd \
-	# browser
-	firefox firefox-tridactyl \
-	# input method
-	ibus-rime rime-double-pinyin rime-emoji \
-	# driver
-	pipewire-pulse iwd dhcpcd pavucontrol \
-	# editor
-	neovim \
-	# programming
-	python clang jdk-openjdk maven nodejs npm mise uv \
-	# terminal
-	ghostty tmux kitty \
-	# password manager
-	pass \
-	# language server protocol
-	lua-language-server autopep8 prettier ruff
+	sudo pacman -S $(ARCH_PKGS)
 
-cli:
-	stow -t ~ -v -S git/ pip/ npm/ nvim/ tmux/ maven/ fish/ uv/
+stow:
+	stow -t ~ -v -S git/ pip/ npm/ nvim/ tmux/ maven/ fish/ uv/ mise/ ripgrep/ dsh/ \
+		i3/ x/ ibus/ tridactyl/ ranger/ kitty/ ghostty/
+	# sudo stow -t /etc/X11/xorg.conf.d/ -v -S x11/
 
-gui:
-	stow -t ~ -v -S i3/ x/ alacritty/ ibus/ tridactyl/ code/ ranger/ kitty/
-	sudo stow -t /etc/X11/xorg.conf.d/ -v -S x11/
+# run after stow, which links the mise config
+mise:
+	mise install
 
 monitor:
 	autorandr # see current
