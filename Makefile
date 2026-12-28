@@ -15,7 +15,7 @@ ARCH_PKGS += pipewire-pulse iwd dhcpcd pavucontrol
 # programming
 ARCH_PKGS += clang jdk-openjdk maven mise
 # terminal
-ARCH_PKGS += ghostty kitty
+ARCH_PKGS += ghostty kitty fish
 # password manager
 ARCH_PKGS += pass
 

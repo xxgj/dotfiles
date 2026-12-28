@@ -2,7 +2,6 @@
 python.uv_venv_auto = true
 
 [tools]
-"aqua:fish-shell/fish-shell" = "latest"
 "aqua:neovim/neovim" = "latest"
 "npm:prettier" = "latest"
 "npm:pyright" = "latest"
