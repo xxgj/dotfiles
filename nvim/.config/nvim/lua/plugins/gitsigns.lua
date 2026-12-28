@@ -32,7 +32,6 @@ require("gitsigns").setup({
 
         map({ "o", "x" }, "ih", gs.select_hunk, "Hunk text object")
 
-        -- Was <leader>d, which shadowed the diagnostic float in every git buffer.
         map("n", "<leader>gd", "<Cmd>vert Gitsigns diffthis<CR>", "[G]it [D]iff")
         map("n", "<leader>a", gs.stage_hunk, "Stage hunk")
         map("n", "<leader>u", gs.undo_stage_hunk, "Undo last stage")
