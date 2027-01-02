@@ -35,15 +35,15 @@ for lhs, cmd in pairs({
     map({ "n", "t" }, lhs, "<Cmd>" .. cmd .. "<CR><Cmd>startinsert<CR>", silent)
 end
 
--- <A-a>/<A-s>/<A-d>: go to tab 1/2/3; tabs 2 and 3 are terminals, created on demand.
-for lhs, n in pairs({ ["<A-a>"] = 1, ["<A-s>"] = 2, ["<A-d>"] = 3 }) do
-    map({ "n", "t" }, lhs, function()
+-- <A-1>..<A-9>: go to tab N; if it doesn't exist, open a terminal in a new last tab.
+for n = 1, 9 do
+    map({ "n", "t" }, "<A-" .. n .. ">", function()
         if n == 1 or vim.fn.tabpagenr("$") >= n then
             vim.cmd(n .. "tabnext")
         else
             vim.cmd("tablast | tabnew | terminal")
         end
-        if n > 1 then
+        if n > 1 and vim.bo.buftype == "terminal" then
             vim.cmd("startinsert")
         end
     end)

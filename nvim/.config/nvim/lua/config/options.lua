@@ -27,6 +27,21 @@ vim.o.termguicolors = true
 vim.o.background = "light"
 vim.cmd.colorscheme("wildcharm")
 
+-- Number tabs to match the <A-1>..<A-9> keymaps.
+function _G.numbered_tabline()
+    local current = vim.fn.tabpagenr()
+    local line = ""
+    for n = 1, vim.fn.tabpagenr("$") do
+        local buf = vim.fn.tabpagebuflist(n)[vim.fn.tabpagewinnr(n)]
+        local name = vim.fn.fnamemodify(vim.fn.bufname(buf), ":t"):gsub("^%d+:", ""):gsub("%%", "%%%%")
+        line = line
+            .. (n == current and "%#TabLineSel#" or "%#TabLine#")
+            .. ("%%%dT [%d] %s "):format(n, n, name ~= "" and name or "[No Name]")
+    end
+    return line .. "%#TabLineFill#%T"
+end
+vim.o.tabline = "%!v:lua.numbered_tabline()"
+
 vim.o.completeopt = "menuone,noselect"
 
 vim.o.foldmethod = "expr"
